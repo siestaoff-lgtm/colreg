@@ -24,8 +24,13 @@ header h1{flex:1;font-size:18px;margin:0;color:#ffd166}
 h2{font-size:15px;color:#9cc3ea;margin:16px 2px 8px}.tile .bd{float:right;font-size:11px;background:#ffd166;color:#0b1d33;border-radius:8px;padding:1px 6px}
 #prem{background:linear-gradient(90deg,#ffd166,#f8961e);color:#0b1d33;font-weight:700;border:0;border-radius:12px;padding:12px;width:100%;margin-top:12px;font:inherit;font-weight:700;cursor:pointer}
 #lock{display:none;text-align:center;padding:30px 10px}#lock div{font-size:50px}
+#gate{display:none;position:fixed;inset:0;z-index:99;background:radial-gradient(ellipse at 50% 20%,#1f5a8c,#0b1d33 70%);padding:40px 22px;text-align:center}
+#gate .gi{font-size:64px;margin:30px 0 10px}#gate h3{color:#ffd166;font-size:21px;margin:0 0 10px}#gate p{color:#cfe3f7;font-size:15px;line-height:1.45;margin:0 0 22px}
+#gate button{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;margin-top:10px;cursor:pointer}
+#gate .g1{background:#ffd166;color:#0b1d33;box-shadow:0 5px 0 #a8862e}#gate .g2{background:#1f5a8c;color:#fff}#gate small{display:block;color:#9cc3ea;margin-top:12px;min-height:18px}
 #stats{background:#ffffff10;border-radius:14px;padding:12px;margin-top:12px;font-size:14px;color:#cfe3f7;white-space:pre-line}
 </style></head><body>
+<div id="gate"><div class="gi">📢</div><h3 id="gh3"></h3><p id="gp"></p><button class="g1" id="gsub"></button><button class="g2" id="gchk"></button><small id="gmsg"></small></div>
 <div id="app">
   <div id="home">
     <header><h1>⚓ COLREG-72 / МППСС-72</h1><button class="btn" id="lg"></button></header>
@@ -318,5 +323,11 @@ function handle(d){const p=d.split(':');
   return{end:1,s:sc,n:n,m:sc>=.9*n?(R?'Отлично, капитан! 🏆':'Excellent, captain! 🏆'):sc>=.7*n?(R?'Хорошо! Повтори правила с ошибками.':'Good! Review the rules you missed.'):(R?'Стоит ещё раз пройти учебник 📖':'Go through the rules again 📖')}}
  return{err:1}}
 window.__req=d=>new Promise((ok,no)=>{try{const r=handle(d);setTimeout(()=>ok({result:JSON.stringify(r)}),30)}catch(e){no({name:'WidgetRequestError',code:'FAILED'})}});
+async function subCheck(f){try{const i=TG&&TG.initData;if(!i||!DATA.TU)return true;const r=await fetch(DATA.TU,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({e:'s',i:i,f:f?1:0})});const j=await r.json();if(j&&j.sub===false){window.__ch=j.ch||'https://t.me/navpro_sea';return false}return true}catch(e){return true}}
+function gate(){const R=lang=='ru',g=document.getElementById('gate');g.style.display='block';document.getElementById('gh3').textContent=R?'Подпишись на наш канал':'Subscribe to our channel';
+ document.getElementById('gp').textContent=R?'Бот бесплатный — нужна только подписка на NavPro | Морское обучение. Там разборы МППСС, навигация и новости бота.':'The bot is free — just subscribe to NavPro | Maritime Training.';
+ const s=document.getElementById('gsub');s.textContent=R?'📢 Подписаться':'📢 Subscribe';s.onclick=()=>{try{TG.openTelegramLink(window.__ch)}catch(e){location.href=window.__ch}};
+ const c=document.getElementById('gchk');c.textContent=R?'✅ Я подписался':'✅ I\'ve subscribed';c.onclick=async()=>{document.getElementById('gmsg').textContent='…';if(await subCheck(1)){g.style.display='none';rep({e:'o'})}else document.getElementById('gmsg').textContent=R?'Подписка пока не видна — подпишись и нажми ещё раз':'Not subscribed yet'}}
+subCheck(0).then(ok=>{if(!ok)gate()});
 rep({e:'o'});checkPrem().finally(()=>{if(DATA.FREE){window.__prem=true;window.__unlim=true;window.__cred=0;PREM=null}home();const start=qp.get('p');if(start&&(DATA.O.includes(start)||DATA.G.includes(start)))open_(start);else if(start=='games')document.getElementById('gh').scrollIntoView()});
 </script></body></html>
