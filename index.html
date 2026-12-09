@@ -554,6 +554,14 @@ const _xClose0=xClose;xClose=function(){bkStop();try{if(BKBF)TG.BackButton.offCl
 const _ts0=topicStart;topicStart=function(m){bkStop();if(BKBF&&BKBF!==xClose){bkBack(xClose)}_ts0(m)};
 const _xStop0=xStop;xStop=function(){bkStop();_xStop0()};
 
+// ---- учебники только для купленного PRO (не пробного) ----
+const bkPaid=()=>!!(ME&&isPro()&&(ME.pk=='paid'||ME.pk=='gift'));
+function bkLock(){bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id]||[];xShow('📖 '+t[R?'ru':'en']);bkBack(()=>topicOpen(TI));
+ xb(`<div class=xq style="text-align:center"><div class=xbig>📖🔒<\/div><div class=qt>${R?'Учебники — только в купленном PRO':'Textbooks are for paid PRO only'}<\/div>
+ <p class=xc>${R?'Пробный период открывает тренировки и экзамены. Учебники с 3D, тренажёрами и озвучкой — для тех, кто купил PRO.':'The trial unlocks practice and exams. Textbooks with 3D and simulators are for paid PRO.'}<\/p>
+ <button class=xg onclick="proOpen()">🚀 ${R?'Купить PRO — от ':'Get PRO — from '}${PRO.pm} ⭐<\/button><\/div>
+ <div class=xq><div class=qt>${R?'Что внутри':'Contents'} · ${B.length} ${R?'глав':'chapters'}<\/div>${B.map((c,j)=>`<div class=wr>${j+1}. ${esc(c.t)}${c.v?' <small style="color:#9cc3ea">· '+(BKVN[c.v.k]||'')+'<\/small>':''}<\/div>`).join('')}<\/div>`)}
+
 // ---- экран раздела ----
 function topicOpen(i){TI=i;xStop();XS=null;const R=XR(),t=DATA.TQ[i],nm=t[R?'ru':'en'],B=(DATA.BK||{})[t.id]||[];xShow(nm);XS0='topic';
  const toc=B.length?`<div class=xq><div class=qt>📖 ${R?'Учебник':'Textbook'} · ${B.length} ${R?'глав — откроется в PRO':'chapters — in PRO'}<\/div>${B.map((c,j)=>`<div class=wr>${j+1}. ${esc(c.t)}<\/div>`).join('')}<\/div>`:'';
@@ -561,19 +569,19 @@ function topicOpen(i){TI=i;xStop();XS=null;const R=XR(),t=DATA.TQ[i],nm=t[R?'ru'
  const b=(ME&&ME.tb&&ME.tb[t.id])||0,rd=bkRead(t.id).length;
  bkBack(xClose);
  xb(`<div class=xq><div class=qt>${esc(nm)}<\/div><p class=xc style="text-align:left">${esc(t.s[R?0:1])}<\/p>
- ${B.length?`<button class=xg onclick="bkList()">📖 ${R?'Учебник':'Textbook'} — ${B.length} ${R?'глав':'chapters'}${rd?` · ${R?'прочитано':'read'} ${Math.min(rd,B.length)}/${B.length}`:''}<\/button>`:''}
+ ${B.length?(bkPaid()?`<button class=xg onclick="bkList()">📖 ${R?'Учебник':'Textbook'} — ${B.length} ${R?'глав':'chapters'}${rd?` · ${R?'прочитано':'read'} ${Math.min(rd,B.length)}/${B.length}`:''}<\/button>`:`<button class=xg onclick="bkLock()">🔒 ${R?'Учебник — только в купленном PRO':'Textbook — paid PRO only'}<\/button>`):''}
  <button class="xg b" onclick="topicStart('tdrill')">🎯 ${R?'Тренировка — 10 вопросов с разбором':'Practice — 10 questions'}<\/button>
  <button class="xg b" onclick="topicStart('texam')">📝 ${R?'Экзамен по теме — 20 вопросов':'Topic exam — 20 questions'}<\/button>
  <p class=xc style="font-size:13px;margin-top:10px">${t.q.length} ${R?'вопросов в базе':'questions'}${b?` · ${R?'лучший экзамен':'best exam'} <b>${b}/20<\/b>`:''}<\/p><\/div>
  <p class=xc style="font-size:12px">${R?'Учебный материал NavPro. Сверяйся с официальными документами (SOLAS, MARPOL, МАМС, ГМССБ, SMCP).':'NavPro study material. Check official documents.'}<\/p>`)}
-function bkList(){bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id],rd=bkRead(t.id);xShow('📖 '+t[R?'ru':'en']);bkBack(()=>topicOpen(TI));
+function bkList(){if(!bkPaid())return bkLock();bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id],rd=bkRead(t.id);xShow('📖 '+t[R?'ru':'en']);bkBack(()=>topicOpen(TI));
  xb(`<div class=xq>${R?'':'<p class=xc>The textbook is in Russian; English phrases are voiced.<\/p>'}
  <div class=prog>${R?'Прочитано':'Read'}: ${rd.filter(j=>j<B.length).length}/${B.length}<\/div><div class=xbar><i style="width:${100*rd.filter(j=>j<B.length).length/B.length}%"><\/i><\/div>
  ${B.map((c,j)=>`<button class="bkl${rd.includes(j)?' rd':''}" onclick="bkCh(${j})"><span class=bn>${rd.includes(j)?'✓':j+1}<\/span><span>${esc(c.t)}${c.v?'<br><small>'+(BKVN[c.v.k]||'')+'<\/small>':''}<\/span>›<\/button>`).join('')}<\/div>
  <button class="xg b" onclick="topicStart('tdrill')">🎯 ${R?'Проверь себя — 10 вопросов':'Check yourself — 10 questions'}<\/button>`)}
 const BKVN={chain:'🛰 схема',areas:'🗺 карта районов',freq:'📻 каналы',mayday:'🔴 тренажёр кнопки DISTRESS',prio:'📶 схема',sart:'📡 анимация РЛС',navtex:'🖨 пример сообщения',
  buoy:'🧊 3D-модели',radar:'📡 анимация САРП',ecdis:'🗺 интерактивная карта',compass:'🧭 калькулятор',ukc:'📏 калькулятор',alarm:'🔔 звук тревоги',fire:'🔥 интерактив',mob:'↩️ анимация манёвра',phon:'🔤 озвучка',rudder:'☸️ тренажёр команд'};
-function bkCh(j){bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id],c=B[j];xShow(t[R?'ru':'en'].split(' ')[0]+' '+(j+1)+'/'+B.length);bkBack(bkList);bkMark(t.id,j);
+function bkCh(j){if(!bkPaid())return bkLock();bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id],c=B[j];xShow(t[R?'ru':'en'].split(' ')[0]+' '+(j+1)+'/'+B.length);bkBack(bkList);bkMark(t.id,j);
  const body=c.b.map(x=>{const k=x[0],v=x[1];
   if(k=='p')return `<p>${bkMd(v)}<\/p>`;
   if(k=='tip')return `<div class=tip>💡 ${bkMd(v)}<\/div>`;
@@ -758,4 +766,14 @@ rudder(el){const C=[['Midships',0,'Midships. — Wheel amidships.'],['Port ten',
  bkRow(el,C.map((c,i)=>[i,c[0]]),-1,i=>{const c=C[i];tgt=c[1]==null?(ang>=0?5:-5):c[1];cap.innerHTML=`🧑‍✈️ <b>${c[0]}<\/b><br>☸️ ${c[2].split(' — ')[0]} → ${c[2].split(' — ')[1]}`;bkSay(c[2].replace(' — ','  '))});
  bkLoop(()=>{ang+=(tgt-ang)*0.06;const a=ang*90/35;n.setAttribute('transform',`rotate(${a} 170 160)`);tv.textContent=Math.abs(Math.round(ang))+'°'+(Math.round(ang)>0?' S':Math.round(ang)<0?' P':'')})}
 };
+
+// ---- главная: два раздела ----
+(function(){const st=document.createElement('style');st.textContent=`#htab{display:flex;gap:8px;margin:0 0 12px}#htab button{flex:1;border:1px solid #ffffff22;background:#ffffff0d;color:#cfe3f7;border-radius:14px;padding:11px;font:inherit;font-weight:800;cursor:pointer}
+#htab button.on{background:linear-gradient(90deg,#ffd166,#f8961e);color:#0b1d33;border-color:transparent}#pnote{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;padding:11px 12px;font-size:13px;color:#cfe3f7;margin:8px 0 12px}`;document.head.appendChild(st);
+ const h=document.getElementById('hero'),tb=document.createElement('div');tb.id='htab';h.parentNode.insertBefore(tb,h);
+ const pn=document.createElement('div');pn.id='pnote';document.getElementById('trow').after(pn);homeTab(ls('htab')||'c')})();
+function homeTab(k){ls('htab',k);const R=XR(),p=k=='p',show=(id,v)=>{const e=document.getElementById(id);if(e)e.style.display=v?(id=='trow'?'grid':''):'none'};
+ const tb=document.getElementById('htab');tb.innerHTML=`<button class="${p?'':'on'}" onclick="homeTab('c')">⚓ ${R?'МППСС':'COLREG'}<\/button><button class="${p?'on':''}" onclick="homeTab('p')">🚀 PRO<\/button>`;
+ ['hero','xrow','grid','gh','games','prem','stats'].forEach(i=>show(i,!p));['th','trow','pnote'].forEach(i=>show(i,p));
+ document.getElementById('pnote').innerHTML=R?'📚 Подготовка моряка: ГМССБ, навигация, SOLAS/MARPOL и морской английский.<br>🎯 Тренировки и экзамены — в PRO и пробном периоде.<br>📖 Учебники с 3D и тренажёрами — <b style="color:#ffd166">только в купленном PRO<\/b>.':'Seafarer training. Practice and exams in PRO and trial. Textbooks — paid PRO only.'}
 </script></body></html>
