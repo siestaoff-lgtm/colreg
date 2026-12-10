@@ -398,13 +398,13 @@ let ME=null;const isPro=()=>PRO.pro*1000>Date.now();
 async function proLoad(){try{const j=await tu({e:'me'});if(j&&j.ok){ME=j;PRO=j;proPaint();xrow();trow()}}catch(e){}}
 function proOpen(){const R=lang=='ru',on=PRO.pro*1000>Date.now(),m=document.getElementById('pmsg');m.textContent='';
  document.getElementById('pt').textContent='🚀 PRO-тренажёр'.replace('тренажёр',R?'тренажёр':'trainer');
- document.getElementById('pss').textContent=on?(R?'PRO активен '+(PRO.pro>=4102444800?'навсегда':'до '+new Date(PRO.pro*1000).toLocaleDateString('ru-RU'))+'. Спасибо за поддержку! ❤️':'PRO is active. Thanks for the support! ❤️'):(R?'Всё в боте остаётся бесплатным. PRO — это дополнительно:':'Everything stays free. PRO adds:');
- document.getElementById('pul').innerHTML=(R?['📚 Разделы: ГМССБ, навигация, SOLAS/MARPOL, морской английский','📝 Экзамен: 50 вопросов, 45 минут, разбор ошибок','🎯 Слабые места: тренировка того, где проседаешь','⚡ Очки XP x2 — быстрее к Старпому','📕 «Мои ошибки» и вопросы в боте без лимита','🚀 Значок в рейтинге · ❤️ поддержка бота']:['📚 GMDSS, navigation, SOLAS/MARPOL, Maritime English','📝 Exam: 50 questions, 45 minutes, full review','🎯 Weak spots practice','⚡ XP x2','📕 «My mistakes» and unlimited questions','🚀 Leaderboard badge · ❤️ supports the bot']).map(x=>'<li>'+x+'</li>').join('');
- const pm=document.getElementById('pm'),pl=document.getElementById('pl');pm.style.display=pl.style.display=on&&PRO.pro>=4102444800?'none':'';
- pm.textContent=(R?'⭐ 30 дней — ':'⭐ 30 days — ')+PRO.pm;const sale=PRO.plb&&PRO.pl<PRO.plb;
+ const tst=on&&PRO.pk=='test',off=PRO.offu*1000>Date.now();document.getElementById('pss').textContent=tst?(R?'🎁 Пробный PRO до '+new Date(PRO.pro*1000).toLocaleDateString('ru-RU')+'. Учебники открываются после покупки. PRO даёт:':'🎁 Trial PRO. Textbooks unlock after purchase. PRO gives:'):on?(R?'PRO активен '+(PRO.pro>=4102444800?'навсегда':'до '+new Date(PRO.pro*1000).toLocaleDateString('ru-RU'))+'. Спасибо за поддержку! ❤️':'PRO is active. Thanks for the support! ❤️'):(R?'Всё в боте остаётся бесплатным. PRO — это дополнительно:':'Everything stays free. PRO adds:');
+ document.getElementById('pul').innerHTML=(R?['📚 4 раздела: ГМССБ, навигация, SOLAS/MARPOL, английский','📖 Учебники с 3D и тренажёрами (в купленном PRO)','📝 Экзамен: 50 вопросов, 45 минут, разбор ошибок','🎯 Слабые места: тренировка того, где проседаешь','⚡ Очки XP x2 — быстрее к Старпому','📕 «Мои ошибки» и вопросы в боте без лимита','🚀 Значок в рейтинге · ❤️ поддержка бота']:['📚 GMDSS, navigation, SOLAS/MARPOL, Maritime English','📝 Exam: 50 questions, 45 minutes, full review','🎯 Weak spots practice','⚡ XP x2','📕 «My mistakes» and unlimited questions','🚀 Leaderboard badge · ❤️ supports the bot']).map(x=>'<li>'+x+'</li>').join('');
+ const pm=document.getElementById('pm'),pl=document.getElementById('pl');pm.style.display=pl.style.display=on&&!tst&&PRO.pk!='test'&&PRO.pro>=4102444800?'none':'';
+ pm.innerHTML=(R?'⭐ 30 дней — ':'⭐ 30 days — ')+PRO.pm+(PRO.pmb&&PRO.pm<PRO.pmb?'⭐ <s style="opacity:.6">'+PRO.pmb+'</s>':'');const sale=PRO.plb&&PRO.pl<PRO.plb;
  pl.innerHTML=sale?(R?'🔥 Навсегда — ':'🔥 Forever — ')+PRO.pl+'⭐ <s style="opacity:.6">'+PRO.plb+'</s>':(R?'⭐ Навсегда — ':'⭐ Forever — ')+PRO.pl+(R?' · выгоднее':' · best value');
  pm.before(pl);let pr=document.getElementById('ppromo');if(!pr){pr=document.createElement('div');pr.id='ppromo';pr.style.cssText='background:#ff6b3522;border:1px solid #ff8c42;border-radius:12px;padding:9px 12px;margin:0 0 4px;font-size:13px;color:#ffd7b0';document.getElementById('pul').after(pr)}
- pr.style.display=sale&&!on?'':'none';if(sale)pr.innerHTML=R?`🔥 <b>Стартовая цена</b> — только для первых ${PRO.pn}. Осталось мест: <b>${PRO.left} из ${PRO.pn}</b>`:`🔥 <b>Launch price</b> — first ${PRO.pn} only. Left: <b>${PRO.left}</b>`;
+ pr.style.display=(off||sale&&!on)?'':'none';if(off)pr.innerHTML=(R?'🔥 <b>Твоя личная скидка −':'🔥 <b>Your personal −')+PRO.offp+'%</b> '+(R?'— ещё ':'— ')+Math.max(1,Math.floor((PRO.offu*1000-Date.now())/3600000))+(R?' ч':' h');else if(sale)pr.innerHTML=R?`🔥 <b>Стартовая цена</b> — только для первых ${PRO.pn}. Осталось мест: <b>${PRO.left} из ${PRO.pn}</b>`:`🔥 <b>Launch price</b> — first ${PRO.pn} only. Left: <b>${PRO.left}</b>`;
  pm.onclick=()=>proBuy('month');pl.onclick=()=>proBuy('life');let tb=document.getElementById('ptr');if(!tb){tb=document.createElement('button');tb.id='ptr';tb.className='pb p1';tb.style.background='#1e8a5a';pm.before(tb)}tb.style.display=(!on&&ME&&!ME.trial)?'':'none';tb.textContent=R?'🎁 Попробовать 3 дня бесплатно':'🎁 Try 3 days free';tb.onclick=async()=>{await trialGo();document.getElementById('psh').style.display='none'};const c=document.getElementById('pcl');c.textContent=R?'Закрыть':'Close';c.onclick=()=>document.getElementById('psh').style.display='none';
  document.getElementById('psh').style.display='flex';try{TG.HapticFeedback.impactOccurred('light')}catch(e){}}
 async function proBuy(plan){const R=lang=='ru',m=document.getElementById('pmsg');m.textContent=R?'Открываю оплату…':'Opening payment…';
@@ -558,30 +558,31 @@ const _xStop0=xStop;xStop=function(){bkStop();_xStop0()};
 const bkPaid=()=>!!(ME&&isPro()&&(ME.pk=='paid'||ME.pk=='gift'));
 function bkLock(){bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id]||[];xShow('📖 '+t[R?'ru':'en']);bkBack(()=>topicOpen(TI));
  xb(`<div class=xq style="text-align:center"><div class=xbig>📖🔒<\/div><div class=qt>${R?'Учебники — только в купленном PRO':'Textbooks are for paid PRO only'}<\/div>
- <p class=xc>${R?'Пробный период открывает тренировки и экзамены. Учебники с 3D, тренажёрами и озвучкой — для тех, кто купил PRO.':'The trial unlocks practice and exams. Textbooks with 3D and simulators are for paid PRO.'}<\/p>
+ <p class=xc>${R?'Первая глава — бесплатно. Остальные главы с 3D, тренажёрами и озвучкой — для тех, кто купил PRO.':'Chapter 1 is free. The rest, with 3D and simulators, is for paid PRO.'}<\/p>
+ <button class="xg b" onclick="bkCh(0)">📖 ${R?'Читать главу 1 бесплатно':'Read chapter 1 free'}<\/button>
  <button class=xg onclick="proOpen()">🚀 ${R?'Купить PRO — от ':'Get PRO — from '}${PRO.pm} ⭐<\/button><\/div>
  <div class=xq><div class=qt>${R?'Что внутри':'Contents'} · ${B.length} ${R?'глав':'chapters'}<\/div>${B.map((c,j)=>`<div class=wr>${j+1}. ${esc(c.t)}${c.v?' <small style="color:#9cc3ea">· '+(BKVN[c.v.k]||'')+'<\/small>':''}<\/div>`).join('')}<\/div>`)}
 
 // ---- экран раздела ----
 function topicOpen(i){TI=i;xStop();XS=null;const R=XR(),t=DATA.TQ[i],nm=t[R?'ru':'en'],B=(DATA.BK||{})[t.id]||[];xShow(nm);XS0='topic';
- const toc=B.length?`<div class=xq><div class=qt>📖 ${R?'Учебник':'Textbook'} · ${B.length} ${R?'глав — откроется в PRO':'chapters — in PRO'}<\/div>${B.map((c,j)=>`<div class=wr>${j+1}. ${esc(c.t)}<\/div>`).join('')}<\/div>`:'';
- if(!isPro()){lockScreen(nm);document.getElementById('xb').insertAdjacentHTML('beforeend',toc);return}
+ const toc=B.length?`<div class=xq><div class=qt>📖 ${R?'Учебник':'Textbook'} · ${B.length} ${R?'глав · первая бесплатно':'chapters · first one free'}<\/div>${B.map((c,j)=>`<div class=wr>${j+1}. ${esc(c.t)}<\/div>`).join('')}<\/div>`:'';
+ if(!isPro()){lockScreen(nm);document.getElementById('xb').insertAdjacentHTML('beforeend',(B.length?`<button class=xg onclick="bkCh(0)">📖 ${R?'Глава 1 бесплатно: ':'Chapter 1 free: '}${esc(B[0].t)}<\/button>`:'')+toc);bkBack(xClose);return}
  const b=(ME&&ME.tb&&ME.tb[t.id])||0,rd=bkRead(t.id).length;
  bkBack(xClose);
  xb(`<div class=xq><div class=qt>${esc(nm)}<\/div><p class=xc style="text-align:left">${esc(t.s[R?0:1])}<\/p>
- ${B.length?(bkPaid()?`<button class=xg onclick="bkList()">📖 ${R?'Учебник':'Textbook'} — ${B.length} ${R?'глав':'chapters'}${rd?` · ${R?'прочитано':'read'} ${Math.min(rd,B.length)}/${B.length}`:''}<\/button>`:`<button class=xg onclick="bkLock()">🔒 ${R?'Учебник — только в купленном PRO':'Textbook — paid PRO only'}<\/button>`):''}
+ ${B.length?(bkPaid()?`<button class=xg onclick="bkList()">📖 ${R?'Учебник':'Textbook'} — ${B.length} ${R?'глав':'chapters'}${rd?` · ${R?'прочитано':'read'} ${Math.min(rd,B.length)}/${B.length}`:''}<\/button>`:`<button class=xg onclick="bkList()">📖 ${R?'Учебник — глава 1 бесплатно':'Textbook — chapter 1 free'}<\/button>`):''}
  <button class="xg b" onclick="topicStart('tdrill')">🎯 ${R?'Тренировка — 10 вопросов с разбором':'Practice — 10 questions'}<\/button>
  <button class="xg b" onclick="topicStart('texam')">📝 ${R?'Экзамен по теме — 20 вопросов':'Topic exam — 20 questions'}<\/button>
  <p class=xc style="font-size:13px;margin-top:10px">${t.q.length} ${R?'вопросов в базе':'questions'}${b?` · ${R?'лучший экзамен':'best exam'} <b>${b}/20<\/b>`:''}<\/p><\/div>
  <p class=xc style="font-size:12px">${R?'Учебный материал NavPro. Сверяйся с официальными документами (SOLAS, MARPOL, МАМС, ГМССБ, SMCP).':'NavPro study material. Check official documents.'}<\/p>`)}
-function bkList(){if(!bkPaid())return bkLock();bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id],rd=bkRead(t.id);xShow('📖 '+t[R?'ru':'en']);bkBack(()=>topicOpen(TI));
+function bkList(){const PD=bkPaid();bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id],rd=bkRead(t.id);xShow('📖 '+t[R?'ru':'en']);bkBack(()=>topicOpen(TI));
  xb(`<div class=xq>${R?'':'<p class=xc>The textbook is in Russian; English phrases are voiced.<\/p>'}
  <div class=prog>${R?'Прочитано':'Read'}: ${rd.filter(j=>j<B.length).length}/${B.length}<\/div><div class=xbar><i style="width:${100*rd.filter(j=>j<B.length).length/B.length}%"><\/i><\/div>
- ${B.map((c,j)=>`<button class="bkl${rd.includes(j)?' rd':''}" onclick="bkCh(${j})"><span class=bn>${rd.includes(j)?'✓':j+1}<\/span><span>${esc(c.t)}${c.v?'<br><small>'+(BKVN[c.v.k]||'')+'<\/small>':''}<\/span>›<\/button>`).join('')}<\/div>
+ ${B.map((c,j)=>`<button class="bkl${rd.includes(j)?' rd':''}" onclick="${PD||j==0?'bkCh('+j+')':'bkLock()'}"><span class=bn>${PD||j==0?(rd.includes(j)?'✓':j+1):'🔒'}<\/span><span>${esc(c.t)}${c.v?'<br><small>'+(BKVN[c.v.k]||'')+'<\/small>':''}<\/span>›<\/button>`).join('')}<\/div>
  <button class="xg b" onclick="topicStart('tdrill')">🎯 ${R?'Проверь себя — 10 вопросов':'Check yourself — 10 questions'}<\/button>`)}
 const BKVN={chain:'🛰 схема',areas:'🗺 карта районов',freq:'📻 каналы',mayday:'🔴 тренажёр кнопки DISTRESS',prio:'📶 схема',sart:'📡 анимация РЛС',navtex:'🖨 пример сообщения',
  buoy:'🧊 3D-модели',radar:'📡 анимация САРП',ecdis:'🗺 интерактивная карта',compass:'🧭 калькулятор',ukc:'📏 калькулятор',alarm:'🔔 звук тревоги',fire:'🔥 интерактив',mob:'↩️ анимация манёвра',phon:'🔤 озвучка',rudder:'☸️ тренажёр команд'};
-function bkCh(j){if(!bkPaid())return bkLock();bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id],c=B[j];xShow(t[R?'ru':'en'].split(' ')[0]+' '+(j+1)+'/'+B.length);bkBack(bkList);bkMark(t.id,j);
+function bkCh(j){const PD=bkPaid();if(!PD&&j>0)return bkLock();bkStop();const R=XR(),t=DATA.TQ[TI],B=DATA.BK[t.id],c=B[j];xShow(t[R?'ru':'en'].split(' ')[0]+' '+(j+1)+'/'+B.length);bkBack(bkList);bkMark(t.id,j);
  const body=c.b.map(x=>{const k=x[0],v=x[1];
   if(k=='p')return `<p>${bkMd(v)}<\/p>`;
   if(k=='tip')return `<div class=tip>💡 ${bkMd(v)}<\/div>`;
@@ -589,7 +590,7 @@ function bkCh(j){if(!bkPaid())return bkLock();bkStop();const R=XR(),t=DATA.TQ[TI
   if(k=='tbl'){const hd=v[0].some(z=>z);return `<div class=tw><table>${hd?`<tr>${v[0].map(z=>`<th>${bkMd(z)}<\/th>`).join('')}<\/tr>`:''}${v.slice(1).map(r=>`<tr>${r.map(z=>`<td>${bkMd(z)}<\/td>`).join('')}<\/tr>`).join('')}<\/table><\/div>`}
   if(k=='say')return v.map(r=>`<div class=say>${BKSAY?`<button onclick="bkSay(this.dataset.t)" data-t="${esc(r[0])}">🔊<\/button>`:''}<div><i>${esc(r[0])}<\/i><small>${esc(r[1])}<\/small><\/div><\/div>`).join('');
   return ''}).join('');
- xb(`<div class=xq><div class=qt style="font-size:19px">${esc(c.t)}<\/div>${c.v?'<div class=vb id=bkv><\/div>':''}<div class=bk>${body}<\/div><\/div>
+ xb(`<div class=xq><div class=qt style="font-size:19px">${esc(c.t)}<\/div>${c.v?'<div class=vb id=bkv><\/div>':''}<div class=bk>${body}<\/div><\/div>${PD?'':`<div class=xq style="text-align:center;border:1px solid #ffd166"><div class=qt>🎁 ${R?'Это бесплатная глава':'This chapter is free'}<\/div><p class=xc>${R?'Ещё '+(B.length-1)+' глав с 3D и тренажёрами — в PRO':(B.length-1)+' more chapters in PRO'}<\/p><button class=xg onclick="proOpen()">🚀 ${R?'Открыть все главы — от ':'Unlock all — from '}${PRO.pm} ⭐<\/button><\/div>`}
  <div class=bnav>${j>0?`<button class="xg b" onclick="bkCh(${j-1})">◀ ${R?'Назад':'Prev'}<\/button>`:''}${j<B.length-1?`<button class=xg onclick="bkCh(${j+1})">${R?'Дальше':'Next'} ▶<\/button>`:`<button class=xg onclick="topicStart('tdrill')">🎯 ${R?'Проверь себя':'Check yourself'}<\/button>`}<\/div>
  <button class="xg b" onclick="bkList()">📖 ${R?'Все главы':'All chapters'}<\/button>`);
  window.scrollTo(0,0);if(c.v){try{(BKVIS[c.v.k]||(()=>{}))(document.getElementById('bkv'),c.v)}catch(e){console.log(e)}}}
