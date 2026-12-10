@@ -517,7 +517,11 @@ async function topicEnd(){const R=XR(),L=R?'ru':'en',t=DATA.TQ[TI],n=XS.q.length
 trow();
 xrow();
 document.getElementById('probtn').onclick=proOpen;document.getElementById('psh').onclick=e=>{if(e.target.id=='psh')e.target.style.display='none'};
-proPaint();proLoad();
+async function proUrl(){try{const q=new URLSearchParams(location.search),pi=q.get('pi'),pu=+q.get('pu')||0,pk=q.get('pk')||'',pt=q.get('pt')||'';
+ if(!pi||!pt||pu*1000<=Date.now())return;const me=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;if(me&&String(me.id)!==pi)return;
+ if(window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(DATA.K+':'+pi+':'+pu+':'+pk));const x=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,16);if(x!==pt)return}
+ if(isPro())return;PRO=Object.assign({},PRO,{pro:pu,pk:pk});if(!ME)ME={ok:1,pro:pu,pk:pk,trial:true,tb:{},mist:[],ts:{}};else{ME.pro=pu;ME.pk=pk}proPaint();xrow();trow()}catch(e){}}
+proPaint();proUrl();proLoad();
 rep({e:'o'});checkPrem().finally(()=>{if(DATA.FREE){window.__prem=true;window.__unlim=true;window.__cred=0;PREM=null}home();const start=qp.get('p');if(start&&(DATA.O.includes(start)||DATA.G.includes(start)))open_(start);else if(start=='games')document.getElementById('gh').scrollIntoView()});
 </script>
 <script>// ===== Учебники PRO-разделов (ГМССБ, Навигация, SOLAS/MARPOL, English) =====
